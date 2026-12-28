@@ -1,0 +1,52 @@
+/* Controls that float over the 3D view. */
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid #ff5a4f; outline-offset: 3px; }
+
+#views { position: fixed; right: 24px; top: 50%; transform: translateY(-50%); display: grid; justify-items: end; gap: 18px; }
+#views .round { width: 48px; height: 48px; padding: 0; display: grid; place-items: center; border-radius: 50%;
+  background: #eef0f2; color: #14171b; transition: background .2s, color .2s, transform .2s, opacity .3s; }
+#views .round:hover:not(:disabled) { background: #ff3b2f; color: #fff; transform: scale(1.08); }
+#views .round:disabled { opacity: .22; cursor: default; }
+#views svg, #zoom svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#views ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; justify-items: end; }
+#views a { display: flex; align-items: center; gap: 12px; padding: 6px 0; color: #9aa1a9; text-decoration: none; font-size: 14px; transition: color .3s; }
+#views a::after { content: ""; width: 18px; height: 2px; margin-right: 0; background: currentColor; transition: width .4s; }
+#views a:hover, #views a[aria-current] { color: #fff; }
+#views a[aria-current]::after { width: 48px; background: #ff3b2f; }
+
+#zoom { position: fixed; right: 24px; bottom: 44px; display: flex; gap: 4px; }
+#zoom button { width: 48px; height: 44px; display: grid; place-items: center; color: #b9bfc6; border-radius: 8px; }
+#zoom button:hover { color: #fff; background: #1b1f24; }
+
+#panel { position: fixed; left: 24px; top: 24px; width: 230px; opacity: 0; visibility: hidden; transform: translateY(18px);
+  transition: opacity .5s, transform .5s, visibility 0s .5s; }
+[data-view="engineering"] #panel { opacity: 1; visibility: visible; transform: none; transition: opacity .5s .7s, transform .5s .7s, visibility 0s .7s; }
+#info { min-height: 124px; }
+#info h2 { margin: 0 0 4px; font-size: 24px; line-height: 1.2; font-weight: 600; color: #fff; }
+#info p { margin: 0 0 6px; font-size: 14px; color: #c3c9cf; }
+#info small { font-size: 12px; color: #9aa1a9; }
+#parts { margin: 12px 0; padding: 0; list-style: none; }
+#parts button { width: 100%; padding: 6px 0 6px 12px; text-align: left; font-size: 14px; color: #a7adb5; border-left: 2px solid #2a2f35; transition: color .2s, border-color .2s; }
+#parts button:hover { color: #fff; }
+#parts button[aria-pressed="true"] { color: #fff; border-color: #ff3b2f; }
+#see-through { padding: 8px 14px; border-radius: 6px; font-size: 14px; color: #dfe3e7; background: #1b1f24; }
+#see-through:hover { background: #2a2f35; }
+#see-through[aria-pressed="true"] { background: #eef0f2; color: #14171b; }
+
+@media (max-width: 760px) {
+  #views { right: 12px; gap: 10px; }
+  #views a { font-size: 0; }
+  #views a::after { width: 14px; }
+  #views a[aria-current]::after { width: 28px; }
+  #zoom { display: none; } /* pinch with two fingers instead */
+  #panel { left: 16px; right: 16px; top: 16px; width: auto; }
+  #info { min-height: 96px; }
+  #parts { display: flex; gap: 6px; margin: 0 0 10px; overflow-x: auto; scrollbar-width: none; }
+  #parts button { width: auto; min-height: 40px; padding: 6px 12px; white-space: nowrap; border-left: 0; border-bottom: 2px solid #2a2f35; }
+}
+@media (max-height: 640px) and (min-width: 761px) {
+  #info { min-height: 0; }
+  #parts { columns: 2; column-gap: 8px; }
+  #parts button { padding-block: 4px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition-duration: .01s !important; transition-delay: 0s !important; } }
